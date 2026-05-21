@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>São Paulo FC</title>
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            font-family:'Poppins', sans-serif;
+
+            background-color:white;
+
+            transition:0.5s;
+        }
+
+        /* ========================= */
+        /* TELA INICIAL */
+        /* ========================= */
+
+        .inicio{
+
+            height:100vh;
+
+            display:flex;
+
+            flex-direction:column;
+
+            justify-content:center;
+
+            align-items:center;
+
+            text-align:center;
+        }
+
+        h1{
+
+            color:#ff0000;
+
+            font-size:55px;
+
+            margin-bottom:20px;
+        }
+
+        p{
+
+            font-size:22px;
+
+            margin-bottom:25px;
+        }
+
+        /* LOGO */
+
+        .logo{
+
+            width:250px;
+
+            cursor:pointer;
+
+            transition:0.4s;
+        }
+
+        .logo:hover{
+
+            transform:scale(1.1);
+        }
+
+        /* BOTÕES */
+
+        button{
+
+            margin-top:20px;
+
+            padding:15px 35px;
+
+            border:none;
+
+            border-radius:12px;
+
+            background-color:#ff0000;
+
+            color:white;
+
+            font-size:18px;
+
+            cursor:pointer;
+
+            transition:0.4s;
+        }
+
+        button:hover{
+
+            background-color:black;
+
+            transform:scale(1.1);
+        }
+
+        /* ========================= */
+        /* ÁREA TROFÉUS */
+        /* ========================= */
+
+        .trofeus{
+
+            display:none;
+
+            background-color:#111;
+
+            color:white;
+
+            min-height:100vh;
+
+            padding:40px;
+        }
+
+        .tituloPrincipal{
+
+            text-align:center;
+
+            color:#ff0000;
+
+            margin-bottom:50px;
+
+            font-size:50px;
+        }
+
+        /* CATEGORIAS */
+
+        .categorias{
+
+            display:flex;
+
+            flex-wrap:wrap;
+
+            justify-content:center;
+
+            gap:30px;
+        }
+
+        .categoriaCard{
+
+            width:300px;
+
+            background-color:#1f1f1f;
+
+            padding:30px;
+
+            border-radius:15px;
+
+            text-align:center;
+
+            transition:0.4s;
+
+            cursor:pointer;
+        }
+
+        .categoriaCard:hover{
+
+            background-color:#ff0000;
+
+            transform:translateY(-10px);
+        }
+
+        /* DETALHES */
+
+        .detalhes{
+
+            display:none;
+        }
+
+        .detalhes h2{
+
+            text-align:center;
+
+            color:#ff0000;
+
+            font-size:45px;
+
+            margin-bottom:40px;
+        }
+
+        /* FLEXBOX */
+
+        .cards{
+
+            display:flex;
+
+            flex-wrap:wrap;
+
+            justify-content:center;
+
+            gap:30px;
+        }
+
+        /* CARD */
+
+        .card{
+
+            width:340px;
+
+            background-color:#1f1f1f;
+
+            border-radius:15px;
+
+            overflow:hidden;
+
+            transition:0.4s;
+
+            box-shadow:0px 0px 20px rgba(0,0,0,0.5);
+        }
+
+        .card:hover{
+
+            transform:translateY(-10px);
+
+            background-color:#ff0000;
+        }
+
+        /* IMAGEM */
+
+        .card img{
+
+            width:100%;
+
+            height:240px;
+
+            object-fit:cover;
+        }
+
+        /* TEXTO */
+
+        .info{
+
+            padding:20px;
+        }
+
+        .info h3{
+
+            margin-bottom:15px;
+        }
+
+        .ano{
+
+            font-weight:bold;
+
+            margin-bottom:10px;
+        }
+
+        /* BOTÃO VOLTAR */
+
+        .voltar{
+
+            margin-bottom:40px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- INÍCIO -->
+    <!-- ========================= -->
+
+    <section class="inicio" id="inicio">
+
+        <h1>São Paulo FC</h1>
+
+        <p>
+            Time de Honra e Amado Pelo Brasil.
+        </p>
+
+        <!-- LOGO -->
+
+        <img
+            class="logo"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5--IVBBLCdsF83yyB7RFIR4un0MNrhMOXvg&s"
+            alt="Logo São Paulo"
+            onclick="mudarCor()"
+        >
+
+        <!-- BOTÃO -->
+
+        <button onclick="mostrarTrofeus()">
+
+            Casa Histórica dos Troféus
+
+        </button>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- TROFÉUS -->
+    <!-- ========================= -->
+
+    <section class="trofeus" id="trofeus">
+
+        <h1 class="tituloPrincipal">
+            História do Tricolor Paulista
+        </h1>
+
+        <!-- CATEGORIAS -->
+
+        <div class="categorias">
+
+            <!-- INTERNACIONAIS -->
+
+            <div
+                class="categoriaCard"
+                onclick="abrirCategoria('internacionais')"
+            >
+
+                <h2>🌎 Internacionais</h2>
+
+                <p>
+                    Mundiais, Libertadores,
+                    Sul-Americana e muito mais.
+                </p>
+
+            </div>
+
+            <!-- NACIONAIS -->
+
+            <div
+                class="categoriaCard"
+                onclick="abrirCategoria('nacionais')"
+            >
+
+                <h2>🏆 Nacionais</h2>
+
+                <p>
+                    Brasileirão, Copa do Brasil
+                    e Supercopa Rei.
+                </p>
+
+            </div>
+
+            <!-- ESTADUAIS -->
+
+            <div
+                class="categoriaCard"
+                onclick="abrirCategoria('estaduais')"
+            >
+
+                <h2>🏅 Estaduais</h2>
+
+                <p>
+                    Campeonato Paulista
+                    e Rio-São Paulo.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- ========================= -->
+        <!-- INTERNACIONAIS -->
+        <!-- ========================= -->
+
+        <div class="detalhes" id="internacionais">
+
+            <button class="voltar" onclick="voltarCategorias()">
+                Voltar
+            </button>
+
+            <h2>Mundial de Clubes / Copa Intercontinental</h2>
+
+            <div class="cards">
+
+                <!-- 1992 -->
+
+                <div class="card">
+
+                    <img src="https://www.arqtricolor.com/wp-content/uploads/2021/12/1992-mundial.webp">
+
+                    <div class="info">
+
+                        <h3>1992</h3>
+
+                        <p class="ano">
+                            Campeão Mundial
+                        </p>
+
+                        <p>
+                            O São Paulo venceu o Barcelona no Japão
+                            e conquistou o primeiro mundial da história do clube.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- 1993 -->
+
+                <div class="card">
+
+                    <img src="https://lncimg.lance.com.br/cdn-cgi/image/width=1280,height=720,quality=75,fit=cover,format=webp/uploads/2019/08/07/5d4b3a6784494.jpeg">
+
+                    <div class="info">
+
+                        <h3>1993</h3>
+
+                        <p class="ano">
+                            Bicampeão Mundial
+                        </p>
+
+                        <p>
+                            Vitória histórica contra o Milan,
+                            consolidando o São Paulo como potência mundial.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- 2005 -->
+
+                <div class="card">
+
+                    <img src="https://a4.espncdn.com/combiner/i?img=%2Fphoto%2F2023%2F1218%2Fr1267775_1296x729_16%2D9.jpg">
+
+                    <div class="info">
+
+                        <h3>2005</h3>
+
+                        <p class="ano">
+                            Tricampeão Mundial
+                        </p>
+
+                        <p>
+                            O Tricolor venceu o Liverpool por 1x0
+                            com grande atuação de Rogério Ceni.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ========================= -->
+        <!-- NACIONAIS -->
+        <!-- ========================= -->
+
+        <div class="detalhes" id="nacionais">
+
+            <button class="voltar" onclick="voltarCategorias()">
+                Voltar
+            </button>
+
+            <h2>Campeonato Brasileiro</h2>
+
+            <div class="cards">
+
+                <!-- 1977 -->
+
+                <div class="card">
+
+                    <img src="https://cdn-img.zerozero.pt/img/history/imgS620I12361T20200808144750.jpg">
+
+                    <div class="info">
+
+                        <h3>1977</h3>
+
+                        <p class="ano">
+                            Primeiro Brasileirão
+                        </p>
+
+                        <p>
+                            Primeira conquista nacional
+                            da história do São Paulo FC.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- 2008 -->
+
+                <div class="card">
+
+                    <img src="https://www.arqtricolor.com/wp-content/uploads/2021/01/2008-brasileiro-goias_crop_galeria.jpg">
+
+                    <div class="info">
+
+                        <h3>2008</h3>
+
+                        <p class="ano">
+                            Hexacampeonato Brasileiro
+                        </p>
+
+                        <p>
+                            O São Paulo se tornou o maior campeão brasileiro da época.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- 2023 -->
+
+                <div class="card">
+
+                    <img src="https://upload.wikimedia.org/wikipedia/pt/thumb/1/18/S%C3%A3o_Paulo_campe%C3%A3o_da_Copa_do_Brasil_2023.png/250px-S%C3%A3o_Paulo_campe%C3%A3o_da_Copa_do_Brasil_2023.png">
+
+                    <div class="info">
+
+                        <h3>2023</h3>
+
+                        <p class="ano">
+                            Copa do Brasil
+                        </p>
+
+                        <p>
+                            Conquista inédita que transformou o clube
+                            em campeão de todos os torneios possíveis.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ========================= -->
+        <!-- ESTADUAIS -->
+        <!-- ========================= -->
+
+        <div class="detalhes" id="estaduais">
+
+            <button class="voltar" onclick="voltarCategorias()">
+                Voltar
+            </button>
+
+            <h2>Campeonato Paulista</h2>
+
+            <div class="cards">
+
+                <!-- 1931 -->
+
+                <div class="card">
+
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/SPFC_squad_-_1931_-_02.jpg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original">
+
+                    <div class="info">
+
+                        <h3>1931</h3>
+
+                        <p class="ano">
+                            Primeiro Paulistão
+                        </p>
+
+                        <p>
+                            Primeira grande conquista estadual
+                            do São Paulo Futebol Clube.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- 1992 -->
+
+                <div class="card">
+
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtNIEeSuTYY-HhROWvuT3gyCk1mAYgxDweQA&s">
+
+                    <div class="info">
+
+                        <h3>1992</h3>
+
+                        <p class="ano">
+                            Geração histórica
+                        </p>
+
+                        <p>
+                            O time dominou o cenário paulista
+                            durante os anos 90.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- 2021 -->
+
+                <div class="card">
+
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjkL_1VFSwRAv8SpiKzpF0Xr4zDnd-fgnFVw&s">
+
+                    <div class="info">
+
+                        <h3>2021</h3>
+
+                        <p class="ano">
+                            Fim do Jejum
+                        </p>
+
+                        <p>
+                            O clube voltou a conquistar o Paulistão
+                            após anos sem títulos estaduais.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================= -->
+
+    <script>
+
+        /* CORES */
+
+        let cores = ["red", "black", "white"];
+
+        let indice = 0;
+
+        /* MUDAR COR */
+
+        function mudarCor(){
+
+            document.body.style.backgroundColor = cores[indice];
+
+            indice++;
+
+            if(indice >= cores.length){
+
+                indice = 0;
+            }
+        }
+
+        /* MOSTRAR TROFÉUS */
+
+        function mostrarTrofeus(){
+
+            document.getElementById("inicio").style.display = "none";
+
+            document.getElementById("trofeus").style.display = "block";
+        }
+
+        /* ABRIR CATEGORIA */
+
+        function abrirCategoria(id){
+
+            document.querySelector(".categorias").style.display = "none";
+
+            document.getElementById(id).style.display = "block";
+        }
+
+        /* VOLTAR */
+
+        function voltarCategorias(){
+
+            document.querySelector(".categorias").style.display = "flex";
+
+            let detalhes = document.querySelectorAll(".detalhes");
+
+            detalhes.forEach(function(item){
+
+                item.style.display = "none";
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
